@@ -1,0 +1,53 @@
+﻿@model List<FirstMVCWebApp.Dto.ProductDto>
+
+<div class="container mt-4">
+    <!-- Add Button -->
+    <div class="mb-3">
+        <a asp-controller="Dashboard" asp-action="ProductForm" class="btn btn-primary">
+            +Add Product
+        </a>
+    </div>
+
+    <!-- Table -->
+    <div class="card shadow">
+        <div class="card-body">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Color</th>
+                        <th style="width:150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count > 0)
+                    {
+                        foreach (var product in Model)
+                        {
+                            <tr>
+                                <td>@product.ProductName</td>
+                                <td>@product.Description</td>
+                                <td>@product.Price</td>
+                                <td>@product.Color</td>
+                                <td>
+                                    <a asp-controller="Dashboard" asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-warning">Edit</a>
+                                    <form asp-controller="Dashboard" asp-action="Delete" asp-route-id="@product.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center">No Data Found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

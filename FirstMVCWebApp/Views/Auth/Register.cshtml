@@ -1,0 +1,52 @@
+﻿@model FirstMVCWebApp.Models.UserDto
+
+@{
+    ViewData["Title"] = "Register";
+}
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+<h2 class="mb-4">Register</h2>
+
+<form asp-controller="Auth"
+      asp-action="CreateUser"
+      method="post"
+      style="max-width:400px;">
+
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input asp-for="Name"
+               class="form-control"
+               placeholder="Enter Name" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input asp-for="UserName"
+               class="form-control"
+               placeholder="Enter Username" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email"
+               class="form-control"
+               placeholder="Enter Email" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input asp-for="Password"
+               type="password"
+               class="form-control"
+               placeholder="Enter Password" />
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">
+        Register
+    </button>
+
+</form>
